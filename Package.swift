@@ -23,6 +23,7 @@ let package = Package(
     targets: [
 		// Targets are the basic building blocks of a package, defining a module or a test suite.
 		// Targets can depend on other targets in this package and products from dependencies.
+		.target(name: "RyNoUtils"),
 		.macro(
 			name: "BuilderMacroImpl",
 			dependencies: [
@@ -31,7 +32,6 @@ let package = Package(
 			]
 		),
 		.target(name: "BuilderMacro", dependencies: ["BuilderMacroImpl"]),
-        .target(name: "RyNoUtils"),
         .testTarget(
             name: "RyNoUtilsTests",
             dependencies: ["RyNoUtils"]),

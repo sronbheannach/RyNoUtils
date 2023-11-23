@@ -1,4 +1,4 @@
 import Foundation
 
 @attached(member, names: named(Builder), arbitrary)
-public macro builderModel() = #externalMacro(module: "BuilderMacroImpl", type: "BuilderMacroImpl")
+public macro builder() = #externalMacro(module: "BuilderMacroImpl", type: "BuilderMacroImpl")
