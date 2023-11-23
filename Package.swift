@@ -11,10 +11,10 @@ let package = Package(
         // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
             name: "RyNoUtils",
-            targets: ["RyNoUtils"]),
-		.library(
-			name: "BuilderMacro",
-			targets: ["BuilderMacro"]),
+            targets: [
+				"RyNoUtils",
+				"BuilderMacro",
+			]),
     ],
 	dependencies: [
 		// Depend on the Swift 5.9 release of SwiftSyntax
