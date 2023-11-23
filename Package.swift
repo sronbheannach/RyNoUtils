@@ -12,6 +12,9 @@ let package = Package(
         .library(
             name: "RyNoUtils",
             targets: ["RyNoUtils"]),
+		.library(
+			name: "BuilderMacro",
+			targets: ["BuilderMacro"]),
     ],
 	dependencies: [
 		// Depend on the Swift 5.9 release of SwiftSyntax
