@@ -29,16 +29,14 @@ let package = Package(
 			dependencies: [
 				.product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
 				.product(name: "SwiftCompilerPlugin", package: "swift-syntax")
-			],
-			path: "Sources/RyNoMacrosImpl/BuilderMacroImpl"
+			]
 		),
 		.macro(
 			name: "PlaceholderImpl",
 			dependencies: [
 				.product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
 				.product(name: "SwiftCompilerPlugin", package: "swift-syntax")
-			],
-			path: "Sources/RyNoMacrosImpl/PlaceholderImpl"
+			]
 		),
 		.target(name: "RyNoMacros", dependencies: ["BuilderMacroImpl","PlaceholderImpl"]),
         .testTarget(
