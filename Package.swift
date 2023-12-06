@@ -13,7 +13,7 @@ let package = Package(
             name: "RyNoUtils",
             targets: [
 				"RyNoUtils",
-				"BuilderMacro",
+				"RyNoMacros",
 			]),
     ],
 	dependencies: [
@@ -29,9 +29,18 @@ let package = Package(
 			dependencies: [
 				.product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
 				.product(name: "SwiftCompilerPlugin", package: "swift-syntax")
-			]
+			],
+			path: "Sources/RyNoMacrosImpl/BuilderMacroImpl"
 		),
-		.target(name: "BuilderMacro", dependencies: ["BuilderMacroImpl"]),
+		.macro(
+			name: "PlaceholderImpl",
+			dependencies: [
+				.product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+				.product(name: "SwiftCompilerPlugin", package: "swift-syntax")
+			],
+			path: "Sources/RyNoMacrosImpl/PlaceholderImpl"
+		),
+		.target(name: "RyNoMacros", dependencies: ["BuilderMacroImpl","PlaceholderImpl"]),
         .testTarget(
             name: "RyNoUtilsTests",
             dependencies: ["RyNoUtils"]),
