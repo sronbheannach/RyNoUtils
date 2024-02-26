@@ -7,7 +7,7 @@
 
 import Foundation
 
-extension ClosedRange where Bound == Int {
+public extension ClosedRange where Bound == Int {
 	func clamping(value: Int) -> Int {
 		if self.lowerBound > value {
 			return self.lowerBound
