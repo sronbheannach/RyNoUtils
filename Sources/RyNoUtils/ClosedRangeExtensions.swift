@@ -18,7 +18,9 @@ public extension ClosedRange where Bound == Int {
 		
 		return value
 	}
-	
+}
+
+public extension ClosedRange where Bound == Float {
 	func clamping(value: Float) -> Float {
 		if Float(self.lowerBound) > value {
 			return Float(self.lowerBound)
@@ -29,7 +31,9 @@ public extension ClosedRange where Bound == Int {
 		
 		return value
 	}
-	
+}
+
+public extension ClosedRange where Bound == Double {
 	func clamping(value: Double) -> Double {
 		if Double(self.lowerBound) > value {
 			return Double(self.lowerBound)
