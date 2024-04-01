@@ -1,10 +1,3 @@
-//
-//  ClosedRangeExtensions.swift
-//
-//
-//  Created by Ryan Novak on 2024-02-25.
-//
-
 import Foundation
 
 public extension ClosedRange where Bound == Int {

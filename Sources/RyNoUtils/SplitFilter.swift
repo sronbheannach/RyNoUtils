@@ -1,10 +1,3 @@
-//
-//  File.swift
-//  
-//
-//  Created by Ryan Novak on 2024-03-27.
-//
-
 import Foundation
 
 public extension Array {
