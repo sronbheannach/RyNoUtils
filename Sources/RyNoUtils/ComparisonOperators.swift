@@ -2,7 +2,7 @@ infix operator ≠ : ComparisonPrecedence
 infix operator ≥ : ComparisonPrecedence
 infix operator ≤ : ComparisonPrecedence
 
-public func ≠<T: Comparable>(lhs: T, rhs: T) -> Bool {
+public func ≠<T: Equatable>(lhs: T, rhs: T) -> Bool {
 	return lhs != rhs
 }
 
