@@ -38,14 +38,7 @@ let package = Package(
 				.product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
 			]
 		),
-		.macro(
-			name: "ErrorMacroImpl",
-			dependencies: [
-				.product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-				.product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
-			]
-		),
-		.target(name: "RyNoMacros", dependencies: ["BuilderMacroImpl","PlaceholderImpl","ErrorMacroImpl"]),
+		.target(name: "RyNoMacros", dependencies: ["BuilderMacroImpl","PlaceholderImpl"]),
         .testTarget(
             name: "RyNoUtilsTests",
             dependencies: ["RyNoUtils"]),

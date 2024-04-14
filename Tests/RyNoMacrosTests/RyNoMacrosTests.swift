@@ -33,17 +33,6 @@ fileprivate class BuilderTesterNils {
 	var var4: Int?
 }
 
-@withErrors("anError1", "anError2")
-fileprivate class ErrorTestClass {
-	func throws1() throws {
-		throw ErrorTestClassError.anError1
-	}
-	
-	func throws2() throws {
-		throw ErrorTestClassError.anError2
-	}
-}
-
 final class RyNoMacrosTests: XCTestCase {
 	func testBuilderMacro_SuccessfulBuildWithoutOptionals() throws {
 		let tb = BuilderTester.Builder()
@@ -99,39 +88,5 @@ final class RyNoMacrosTests: XCTestCase {
 		let aStruct = #placeholder(BuilderTesterStruct(stVar1: "a string", stVar2: 7, stVar3: UUID()), forValueOf: "test")
 		
 		XCTAssertEqual(aStruct.stVar1, "a string")
-	}
-	
-	func testErrorMacro() throws {
-		let c = ErrorTestClass()
-		
-		do {
-			try c.throws1()
-			//c.throws1 is supposed to throw an error, so if it doesn't, the test fails
-			XCTFail("c.thorws1 did not throw an error")
-		}
-		catch ErrorTestClass.ErrorTestClassError.anError1 {
-			//Success, do nothing
-		}
-		catch {
-			//We got the wrong error
-			XCTFail("c.thorws1 threw an error, but it was the wrong one")
-		}
-		
-		do {
-			try c.throws2()
-			//c.throws1 is supposed to throw an error, so if it doesn't, the test fails
-			XCTFail("c.thorws2 did not throw an error")
-		}
-		catch ErrorTestClass.ErrorTestClassError.anError1 {
-			//We got the wrong error
-			XCTFail("c.thorws2 threw an error, but it was the wrong one")
-		}
-		catch ErrorTestClass.ErrorTestClassError.anError2 {
-			//Success, do nothing
-		}
-		catch {
-			//We got the wrong error
-			XCTFail("c.thorws2 threw an error, but it was the wrong one")
-		}
 	}
 }
