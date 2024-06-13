@@ -1,4 +1,5 @@
-import XCTest
+import Testing
+import Foundation
 @testable import RyNoMacros
 
 fileprivate class BuilderTesterNested {
@@ -33,60 +34,104 @@ fileprivate class BuilderTesterNils {
 	var var4: Int?
 }
 
-final class RyNoMacrosTests: XCTestCase {
-	func testBuilderMacro_SuccessfulBuildWithoutOptionals() throws {
-		let tb = BuilderTester.Builder()
+struct MacroTests {
+	@Suite(.tags(.builderMacro))
+	struct BuilderMacro {
+		@Test("Build without optionals")
+		func buildWithoutOptionals() async throws {
+			let tb = BuilderTester.Builder()
+			
+			let uuid = UUID()
+			
+			tb.var1 = "a test string"
+			tb.var2 = 5
+			tb.var3 = BuilderTesterNested(clVar1: "nested 1", clVar2: 5.8)
+			tb.var4 = BuilderTesterStruct(stVar1: "nested 2", stVar2: 9, stVar3: uuid)
+			
+			let builtObj = tb.build()!
+			
+			#expect(builtObj.var1 == "a test string")
+			#expect(builtObj.var2 == 5)
+			#expect(builtObj.var3.clVar1 == "nested 1")
+			#expect(builtObj.var3.clVar2 == 5.8)
+			#expect(builtObj.var4.stVar1 == "nested 2")
+			#expect(builtObj.var4.stVar2 == 9)
+			#expect(builtObj.var4.stVar3.uuidString == uuid.uuidString)
+		}
 		
-		let uuid = UUID()
+		@Test("Failed build")
+		func failedBuild() async throws {
+			let tb = BuilderTester.Builder()
+			
+			tb.var1 = "a test string"
+			tb.var2 = 5
+			tb.var3 = BuilderTesterNested(clVar1: "nested 1", clVar2: 5.8)
+			
+			#expect(tb.build() == nil)
+		}
 		
-		tb.var1 = "a test string"
-		tb.var2 = 5
-		tb.var3 = BuilderTesterNested(clVar1: "nested 1", clVar2: 5.8)
-		tb.var4 = BuilderTesterStruct(stVar1: "nested 2", stVar2: 9, stVar3: uuid)
-		
-		let builtObj = tb.build()!
-		
-		XCTAssertEqual(builtObj.var1, "a test string")
-		XCTAssertEqual(builtObj.var2, 5)
-		XCTAssertEqual(builtObj.var3.clVar1, "nested 1")
-		XCTAssertEqual(builtObj.var3.clVar2, 5.8)
-		XCTAssertEqual(builtObj.var4.stVar1, "nested 2")
-		XCTAssertEqual(builtObj.var4.stVar2, 9)
-		XCTAssertEqual(builtObj.var4.stVar3.uuidString, uuid.uuidString)
+		@Test("Build with optionals")
+		func buildWithOptionals() async throws {
+			let tb = BuilderTesterNils.Builder()
+			
+			tb.var1 = "a test string"
+			tb.var2 = 5
+			tb.var3 = "an optional string"
+			
+			let builtObj = tb.build()!
+			
+			#expect(builtObj.var1 == "a test string")
+			#expect(builtObj.var2 == 5)
+			#expect(builtObj.var3 == "an optional string")
+			#expect(builtObj.var4 == nil)
+		}
 	}
 	
-	func testBuilderMacro_UnsuccessfulBuild() throws {
-		let tb = BuilderTester.Builder()
-		
-		tb.var1 = "a test string"
-		tb.var2 = 5
-		tb.var3 = BuilderTesterNested(clVar1: "nested 1", clVar2: 5.8)
-		
-		XCTAssertNil(tb.build())
+	@Suite(.tags(.placeholderMacro))
+	struct PlaceholderMacro {
+		@Test("Placeholder passes value through")
+		func testPlaceholderMacro() async throws {
+			let value = #placeholder("a value", forValueOf: "test")
+			
+			#expect(value == "a value")
+			
+			let aStruct = #placeholder(BuilderTesterStruct(stVar1: "a string", stVar2: 7, stVar3: UUID()), forValueOf: "test")
+			
+			#expect(aStruct.stVar1 == "a string")
+		}
 	}
 	
-	func testBuilderMacro_SuccessfulBuildWithOptionals() throws {
-		let tb = BuilderTesterNils.Builder()
-		
-		tb.var1 = "a test string"
-		tb.var2 = 5
-		tb.var3 = "an optional string"
-		
-		let builtObj = tb.build()!
-		
-		XCTAssertEqual(builtObj.var1, "a test string")
-		XCTAssertEqual(builtObj.var2, 5)
-		XCTAssertEqual(builtObj.var3, "an optional string")
-		XCTAssertNil(builtObj.var4)
-	}
 	
-	func testPlaceholderMacro() throws {
-		let value = #placeholder("a value", forValueOf: "test")
-		
-		XCTAssertEqual(value, "a value")
-		
-		let aStruct = #placeholder(BuilderTesterStruct(stVar1: "a string", stVar2: 7, stVar3: UUID()), forValueOf: "test")
-		
-		XCTAssertEqual(aStruct.stVar1, "a string")
-	}
 }
+
+fileprivate extension Tag {
+	@Tag static var placeholderMacro: Self
+	@Tag static var builderMacro: Self
+}
+
+/*
+ Test expansion?
+ 
+ import SwiftSyntax
+ import SwiftSyntaxMacroExpansion
+ 
+ @Test func testTag() async throws {
+	 let source: SourceFileSyntax = "#testTags(\"a\", \"b\")"
+	 
+	 let file = BasicMacroExpansionContext.KnownSourceFile(
+		 moduleName: "TestTagsImpl",
+		 fullFilePath: "TestTagsImpl.swift"
+	 )
+
+	 let context = BasicMacroExpansionContext(sourceFiles: [source: file])
+
+	 let transformedSF = source.expand(
+		 macros:["testTags": TestTagsMacro.self],
+		 in: context
+	 )
+	 
+	 let parsed = transformedSF.description
+	 
+	 let c = "\(transformedSF)aaaaa"
+ }
+ */

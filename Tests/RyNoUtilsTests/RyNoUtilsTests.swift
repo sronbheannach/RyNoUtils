@@ -1,188 +1,254 @@
-import XCTest
+import Testing
+import Foundation
 @testable import RyNoUtils
 
-final class RyNoUtilsTests: XCTestCase {
-    func testSplitFilter() throws {
-		let array = [1, 3, 4, 6, 9, 10, 12, 15]
-		
-		let (even, odd) = array.splitFilter { $0 % 2 == 0 }
-		
-		XCTAssert(even.contains(4))
-		XCTAssert(even.contains(6))
-		XCTAssert(even.contains(10))
-		XCTAssert(even.contains(12))
-		
-		XCTAssert(odd.contains(1))
-		XCTAssert(odd.contains(3))
-		XCTAssert(odd.contains(9))
-		XCTAssert(odd.contains(15))
-    }
-	
-	func testComparisonOperators() throws {
-		XCTAssertTrue(43 ≥ 1)
-		XCTAssertTrue(4 ≤ 6)
-		XCTAssertTrue(4 ≠ 6)
-		
-		XCTAssertFalse(4 ≥ 6)
-		XCTAssertFalse(9 ≤ 5)
-		XCTAssertFalse(4 ≠ 4)
-	}
-	
-	func testIntRangeClamping() throws {
-		let lowerBound = 3
-		let upperBound = 7
-		
-		let range = lowerBound...upperBound
-		
-		for i in 1...10 {
-			if i < lowerBound {
-				XCTAssert(range.clamping(value: i) == lowerBound)
-			}
-			else if i > upperBound {
-				XCTAssert(range.clamping(value: i) == upperBound)
-			}
-			else {
-				XCTAssert(range.clamping(value: i) == i)
-			}
-		}
-		
-	}
-	
-	func testFloatRangeClamping() throws {
-		let lowerBound = Float(3.1)
-		let upperBound = Float(7)
-		
-		let range = lowerBound...upperBound
-		
-		for i in 1...10 {
-			for j in 0...9 {
-				let floatVal = Float("\(i).\(j)")!
-				
-				if floatVal < lowerBound {
-					XCTAssert(range.clamping(value: floatVal) == lowerBound)
-				}
-				else if floatVal > upperBound {
-					XCTAssert(range.clamping(value: floatVal) == upperBound)
-				}
-				else {
-					XCTAssert(range.clamping(value: floatVal) == floatVal)
-				}
-			}
-		}
-	}
-	
-	func testDoubleRangeClamping() throws {
-		let lowerBound = 3.1
-		let upperBound = 7.0
-		
-		let range = lowerBound...upperBound
-		
-		for i in 1...10 {
-			for j in 0...9 {
-				let doubleVal = Double("\(i).\(j)")!
-				
-				if doubleVal < lowerBound {
-					XCTAssert(range.clamping(value: doubleVal) == lowerBound)
-				}
-				else if doubleVal > upperBound {
-					XCTAssert(range.clamping(value: doubleVal) == upperBound)
-				}
-				else {
-					let clampedValue = range.clamping(value: doubleVal)
-					XCTAssert(clampedValue == doubleVal, "\(clampedValue) ≠ \(doubleVal)")
-				}
-			}
-		}
-	}
-	
-	func testDictionaryInitializers() throws {
-		struct ArrayItem: Equatable {
-			let id: UUID
-			let aString: String
-			let anInt: Int
+struct UtilsTests {
+	@Suite("Split Filter", .tags(.splitFilter))
+	struct SplitFilter {
+		@Test("Split Filter")
+		func testSplitFilter() async throws {
+			let array = [1, 3, 4, 6, 9, 10, 12, 15]
 			
-			static func ==(lhs: ArrayItem, rhs: ArrayItem) -> Bool {
-				return lhs.id == rhs.id && lhs.aString == rhs.aString && lhs.anInt == rhs.anInt
-			}
-		}
-		
-		let randChars = "1234567890qwertyuiopasdfghjklzxcvbnm,. "
-		let strLen = 2...40
-		let intRange = 1...1000
-		
-		let items = [
-			ArrayItem(id: UUID(), aString: String.random(fromCharacters: randChars, lengthIn: strLen), anInt: Int.random(in: intRange)),
-			ArrayItem(id: UUID(), aString: String.random(fromCharacters: randChars, lengthIn: strLen), anInt: Int.random(in: intRange)),
-			ArrayItem(id: UUID(), aString: String.random(fromCharacters: randChars, lengthIn: strLen), anInt: Int.random(in: intRange)),
-			ArrayItem(id: UUID(), aString: String.random(fromCharacters: randChars, lengthIn: strLen), anInt: Int.random(in: intRange)),
-			ArrayItem(id: UUID(), aString: String.random(fromCharacters: randChars, lengthIn: strLen), anInt: Int.random(in: intRange)),
-		]
-		
-		let td1 = Dictionary(mapping: items, keyedWith: \.id)
-		let td2 = Dictionary(mapping: items, keyedWith: \.aString)
-		let td3 = Dictionary(mapping: items, keyedWith: \.anInt)
-		
-		let td4 = Dictionary(mapping: items, by: { "\($0.anInt) - \($0.aString)" })
-		
-		for item in items {
-			XCTAssertEqual(item.id, td1[item.id]?.id)
-			XCTAssertEqual(item.id, td2[item.aString]?.id)
-			XCTAssertEqual(item.id, td3[item.anInt]?.id)
-			XCTAssertEqual(item.id, td4["\(item.anInt) - \(item.aString)"]?.id)
+			let (even, odd) = array.splitFilter { $0 % 2 == 0 }
+			
+			try #require(even.contains(4))
+			try #require(even.contains(6))
+			try #require(even.contains(10))
+			try #require(even.contains(12))
+			
+			try #require(odd.contains(1))
+			try #require(odd.contains(3))
+			try #require(odd.contains(9))
+			try #require(odd.contains(15))
 		}
 	}
 	
-	func testStringRandomFromCharacters() throws {
-		XCTAssertEqual("", String.random(fromCharacters: "", length: 120391837))
-		XCTAssertEqual("", String.random(fromCharacters: "", lengthIn: 20...40))
+	@Suite("Comparison Operators", .tags(.comparison))
+	struct Comparison {
+		@Test("int", arguments: [1,2,3,Int.random(in: 6...20),Int.random(in: 6...20),Int.random(in: 1000000...999999999)], [1,2,3,Int.random(in: 6...20),Int.random(in: 6...20),Int.random(in: 1000000...999999999)])
+		func testInt(a: Int, b: Int) async throws {
+			try #require((a ≥ b) == (a >= b))
+			try #require((a ≤ b) == (a <= b))
+			try #require((a ≠ b) == (a != b))
+		}
 		
+		@Test("double", arguments: [1.1,2.0,3.847326,Double.random(in: 6...20),Double.random(in: 6...20),Double.random(in: 1000000...999999999)], [1.872,2.0,3.847326,Double.random(in: 6...20),Double.random(in: 6...20),Double.random(in: 1000000...999999999)])
+		func testDouble(a: Double, b: Double) async throws {
+			try #require((a ≥ b) == (a >= b))
+			try #require((a ≤ b) == (a <= b))
+			try #require((a ≠ b) == (a != b))
+		}
+		
+		@Test("custom comparable", arguments: [CustomComparable("4"),CustomComparable("8"),CustomComparable("\(Int.random(in: 200...800))")], [CustomComparable("4"),CustomComparable("13"),CustomComparable("\(Int.random(in: 200...800))")])
+		func testCustom(a: CustomComparable, b: CustomComparable) async throws {
+			try #require((a ≥ b) == (a >= b))
+			try #require((a ≤ b) == (a <= b))
+			try #require((a ≠ b) == (a != b))
+		}
+	}
+	
+	@Suite("Clamping", .tags(.clamping))
+	struct Clamping {
+		@Test("Int clamping")
+		func testIntRangeClamping() async throws {
+			let lowerBound = 3
+			let upperBound = 7
+			
+			let range = lowerBound...upperBound
+			
+			for i in 1...10 {
+				if i < lowerBound {
+					#expect(range.clamping(value: i) == lowerBound)
+				}
+				else if i > upperBound {
+					#expect(range.clamping(value: i) == upperBound)
+				}
+				else {
+					#expect(range.clamping(value: i) == i)
+				}
+			}
+		}
+		
+		@Test("Float clamping")
+		func testFloatRangeClamping() throws {
+			let lowerBound = Float(3.1)
+			let upperBound = Float(7)
+			
+			let range = lowerBound...upperBound
+			
+			for i in 1...10 {
+				for j in 0...9 {
+					let floatVal = Float("\(i).\(j)")!
+					
+					if floatVal < lowerBound {
+						#expect(range.clamping(value: floatVal) == lowerBound)
+					}
+					else if floatVal > upperBound {
+						#expect(range.clamping(value: floatVal) == upperBound)
+					}
+					else {
+						#expect(range.clamping(value: floatVal) == floatVal)
+					}
+				}
+			}
+		}
+		
+		@Test("Double clamping")
+		func testDoubleRangeClamping() throws {
+			let lowerBound = 3.1
+			let upperBound = 7.0
+			
+			let range = lowerBound...upperBound
+			
+			for i in 1...10 {
+				for j in 0...9 {
+					let doubleVal = Double("\(i).\(j)")!
+					
+					if doubleVal < lowerBound {
+						#expect(range.clamping(value: doubleVal) == lowerBound)
+					}
+					else if doubleVal > upperBound {
+						#expect(range.clamping(value: doubleVal) == upperBound)
+					}
+					else {
+						let clampedValue = range.clamping(value: doubleVal)
+						#expect(clampedValue == doubleVal, "\(clampedValue) ≠ \(doubleVal)")
+					}
+				}
+			}
+		}
+	}
+	
+	@Suite(.tags(.dictionaryInit))
+	struct DictionaryInit {
+		@Test("Dictionary initializers")
+		func testDictionaryInitializers() throws {
+			struct ArrayItem: Equatable {
+				let id: UUID
+				let aString: String
+				let anInt: Int
+				
+				static func ==(lhs: ArrayItem, rhs: ArrayItem) -> Bool {
+					return lhs.id == rhs.id && lhs.aString == rhs.aString && lhs.anInt == rhs.anInt
+				}
+			}
+			
+			let randChars = "1234567890qwertyuiopasdfghjklzxcvbnm,. "
+			let strLen = 2...40
+			let intRange = 1...1000
+			
+			let items = [
+				ArrayItem(id: UUID(), aString: String.random(fromCharacters: randChars, lengthIn: strLen), anInt: Int.random(in: intRange)),
+				ArrayItem(id: UUID(), aString: String.random(fromCharacters: randChars, lengthIn: strLen), anInt: Int.random(in: intRange)),
+				ArrayItem(id: UUID(), aString: String.random(fromCharacters: randChars, lengthIn: strLen), anInt: Int.random(in: intRange)),
+				ArrayItem(id: UUID(), aString: String.random(fromCharacters: randChars, lengthIn: strLen), anInt: Int.random(in: intRange)),
+				ArrayItem(id: UUID(), aString: String.random(fromCharacters: randChars, lengthIn: strLen), anInt: Int.random(in: intRange)),
+			]
+			
+			let td1 = Dictionary(mapping: items, keyedWith: \.id)
+			let td2 = Dictionary(mapping: items, keyedWith: \.aString)
+			let td3 = Dictionary(mapping: items, keyedWith: \.anInt)
+			
+			let td4 = Dictionary(mapping: items, by: { "\($0.anInt) - \($0.aString)" })
+			
+			for item in items {
+				#expect(item.id == td1[item.id]?.id)
+				#expect(item.id == td2[item.aString]?.id)
+				#expect(item.id == td3[item.anInt]?.id)
+				#expect(item.id == td4["\(item.anInt) - \(item.aString)"]?.id)
+			}
+		}
+	}
+	
+	@Suite(.tags(.randomStringGen))
+	struct RandomStringGeneration {
 		let someMultibyteChars = "Иह𐍈한"
 		
-		let string1 = String.random(fromCharacters: someMultibyteChars, lengthIn: 1...8)
-		
-		for character in string1 {
-			XCTAssertTrue(someMultibyteChars.contains(character))
+		@Test("Random string generation from empty string returns empty string")
+		func testStringRandomFromEmptyString() throws {
+			#expect("" == String.random(fromCharacters: "", length: 120391837))
+			#expect("" == String.random(fromCharacters: "", lengthIn: 20...40))
 		}
 		
-		XCTAssertEqual(someMultibyteChars.contains("p"), string1.contains("p"))
-		
-		//Testing lengths
-		for _ in 1...200 {
-			let length = Int.random(in: 1...1000)
-			let tString = String.random(fromCharacters: "qwertyuiopasdfghjklzxcvbnm", length: length)
+		@Test("Random string generation from multibyte characters")
+		func testStringRandomFromMultibyteCharacters() throws {
+			let string1 = String.random(fromCharacters: someMultibyteChars, lengthIn: 1...8)
 			
-			XCTAssertEqual(length, tString.count)
-		}
-		
-		for _ in 1...200 {
-			let lowerBound = Int.random(in: 1...500)
-			let upperBound = Int.random(in: 501...1000)
-			let tString = String.random(fromCharacters: "qwertyuiopasdfghjklzxcvbnm", lengthIn: lowerBound...upperBound)
+			for character in string1 {
+				#expect(someMultibyteChars.contains(character))
+			}
 			
-			XCTAssertTrue(lowerBound ≤ tString.count && tString.count ≤ upperBound)
+			#expect(someMultibyteChars.contains("p") == string1.contains("p"))
 		}
 		
-		//Testing lengths with multibyte characters
-		for _ in 1...200 {
-			let length = Int.random(in: 1...1000)
-			let tString = String.random(fromCharacters: someMultibyteChars, length: length)
+		@Test("Random string generation ensure lengths are valid")
+		func testStringRandomLengths() throws {
+			for _ in 1...200 {
+				let length = Int.random(in: 1...1000)
+				let tString = String.random(fromCharacters: "qwertyuiopasdfghjklzxcvbnm", length: length)
+				
+				#expect(length == tString.count)
+			}
 			
-			XCTAssertEqual(length, tString.count)
+			for _ in 1...200 {
+				let lowerBound = Int.random(in: 1...500)
+				let upperBound = Int.random(in: 501...1000)
+				let tString = String.random(fromCharacters: "qwertyuiopasdfghjklzxcvbnm", lengthIn: lowerBound...upperBound)
+				
+				#expect((lowerBound ≤ tString.count) && (tString.count ≤ upperBound))
+			}
 		}
 		
-		for _ in 1...200 {
-			let lowerBound = Int.random(in: 1...500)
-			let upperBound = Int.random(in: 501...1000)
-			let tString = String.random(fromCharacters: someMultibyteChars, lengthIn: lowerBound...upperBound)
+		@Test("Random string generation ensure multibyte lengths are valid")
+		func testStringRandomMultibyteLengths() throws {
+			for _ in 1...200 {
+				let length = Int.random(in: 1...1000)
+				let tString = String.random(fromCharacters: someMultibyteChars, length: length)
+				
+				#expect(length == tString.count)
+			}
 			
-			XCTAssertTrue(lowerBound ≤ tString.count && tString.count ≤ upperBound)
+			for _ in 1...200 {
+				let lowerBound = Int.random(in: 1...500)
+				let upperBound = Int.random(in: 501...1000)
+				let tString = String.random(fromCharacters: someMultibyteChars, lengthIn: lowerBound...upperBound)
+				
+				#expect((lowerBound ≤ tString.count) && (tString.count ≤ upperBound))
+			}
 		}
 		
-		let bigSet = String.from(codepointRange: 0x20...0xFFFF)
-		
-		for _ in 1...10 {
-			//Just run this and make sure no unhandled errors happen
-			_ = String.random(fromCharacters: bigSet, lengthIn: 500...1000)
+		@Test("Random string generation from large set of characters")
+		func testStringRandomLargeSet() throws {
+			let bigSet = String.from(codepointRange: 0x20...0xFFFF)
+			
+			for _ in 1...10 {
+				//Just run this and make sure no unhandled errors happen
+				_ = String.random(fromCharacters: bigSet, lengthIn: 500...1000)
+			}
 		}
+	}
+}
+
+fileprivate extension Tag {
+	@Tag static var splitFilter: Self
+	@Tag static var comparison: Self
+	@Tag static var clamping: Self
+	@Tag static var dictionaryInit: Self
+	@Tag static var randomStringGen: Self
+}
+
+class CustomComparable: Comparable {
+	let value: String
+	
+	init(_ value: String) {
+		self.value = value
+	}
+	
+	static func < (lhs: CustomComparable, rhs: CustomComparable) -> Bool {
+		return (Int(lhs.value) ?? Int.max) < (Int(rhs.value) ?? Int.min)
+	}
+	
+	static func == (lhs: CustomComparable, rhs: CustomComparable) -> Bool {
+		return (Int(lhs.value) ?? Int.max) == (Int(rhs.value) ?? Int.min)
 	}
 }
