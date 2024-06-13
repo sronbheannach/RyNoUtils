@@ -11,15 +11,25 @@ struct UtilsTests {
 			
 			let (even, odd) = array.splitFilter { $0 % 2 == 0 }
 			
-			try #require(even.contains(4))
-			try #require(even.contains(6))
-			try #require(even.contains(10))
-			try #require(even.contains(12))
+			#expect(even.contains(4))
+			#expect(even.contains(6))
+			#expect(even.contains(10))
+			#expect(even.contains(12))
 			
-			try #require(odd.contains(1))
-			try #require(odd.contains(3))
-			try #require(odd.contains(9))
-			try #require(odd.contains(15))
+			#expect(!even.contains(1))
+			#expect(!even.contains(3))
+			#expect(!even.contains(9))
+			#expect(!even.contains(15))
+			
+			#expect(!odd.contains(4))
+			#expect(!odd.contains(6))
+			#expect(!odd.contains(10))
+			#expect(!odd.contains(12))
+			
+			#expect(odd.contains(1))
+			#expect(odd.contains(3))
+			#expect(odd.contains(9))
+			#expect(odd.contains(15))
 		}
 	}
 	
@@ -27,23 +37,23 @@ struct UtilsTests {
 	struct Comparison {
 		@Test("int", arguments: [1,2,3,Int.random(in: 6...20),Int.random(in: 6...20),Int.random(in: 1000000...999999999)], [1,2,3,Int.random(in: 6...20),Int.random(in: 6...20),Int.random(in: 1000000...999999999)])
 		func testInt(a: Int, b: Int) async throws {
-			try #require((a ≥ b) == (a >= b))
-			try #require((a ≤ b) == (a <= b))
-			try #require((a ≠ b) == (a != b))
+			#expect((a ≥ b) == (a >= b))
+			#expect((a ≤ b) == (a <= b))
+			#expect((a ≠ b) == (a != b))
 		}
 		
 		@Test("double", arguments: [1.1,2.0,3.847326,Double.random(in: 6...20),Double.random(in: 6...20),Double.random(in: 1000000...999999999)], [1.872,2.0,3.847326,Double.random(in: 6...20),Double.random(in: 6...20),Double.random(in: 1000000...999999999)])
 		func testDouble(a: Double, b: Double) async throws {
-			try #require((a ≥ b) == (a >= b))
-			try #require((a ≤ b) == (a <= b))
-			try #require((a ≠ b) == (a != b))
+			#expect((a ≥ b) == (a >= b))
+			#expect((a ≤ b) == (a <= b))
+			#expect((a ≠ b) == (a != b))
 		}
 		
 		@Test("custom comparable", arguments: [CustomComparable("4"),CustomComparable("8"),CustomComparable("\(Int.random(in: 200...800))")], [CustomComparable("4"),CustomComparable("13"),CustomComparable("\(Int.random(in: 200...800))")])
 		func testCustom(a: CustomComparable, b: CustomComparable) async throws {
-			try #require((a ≥ b) == (a >= b))
-			try #require((a ≤ b) == (a <= b))
-			try #require((a ≠ b) == (a != b))
+			#expect((a ≥ b) == (a >= b))
+			#expect((a ≤ b) == (a <= b))
+			#expect((a ≠ b) == (a != b))
 		}
 	}
 	
