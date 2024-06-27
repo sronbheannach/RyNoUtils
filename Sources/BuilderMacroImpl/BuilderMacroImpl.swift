@@ -19,7 +19,7 @@ public struct BuilderMacroImpl: MemberMacro {
 		while type == nil {
 			guard let currentToken = cursor else { return [] }
 			
-			if currentToken.text == "class", let nextToken = currentToken.nextToken(viewMode: .sourceAccurate) {
+			if currentToken.text == "class" || currentToken.text == "struct", let nextToken = currentToken.nextToken(viewMode: .sourceAccurate) {
 				type = nextToken.text
 				break
 			}

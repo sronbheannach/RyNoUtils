@@ -34,6 +34,12 @@ fileprivate class BuilderTesterNils {
 	var var4: Int?
 }
 
+@builder
+fileprivate struct BuilderStruct {
+	let var1: String
+	let var2: Int
+}
+
 struct MacroTests {
 	@Suite(.tags(.builderMacro))
 	struct BuilderMacro {
@@ -84,6 +90,19 @@ struct MacroTests {
 			#expect(builtObj.var2 == 5)
 			#expect(builtObj.var3 == "an optional string")
 			#expect(builtObj.var4 == nil)
+		}
+		
+		@Test("Builder on struct")
+		func builderonStruct() async throws {
+			let tb = BuilderStruct.Builder()
+			
+			tb.var1 = "a test string"
+			tb.var2 = 5
+			
+			let builtObj = tb.build()!
+			
+			#expect(builtObj.var1 == "a test string")
+			#expect(builtObj.var2 == 5)
 		}
 	}
 	
