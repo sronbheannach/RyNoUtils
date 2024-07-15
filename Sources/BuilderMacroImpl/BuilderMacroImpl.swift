@@ -87,7 +87,7 @@ class Builder {
 \(raw: builderMemberList.joined(separator: "\n"))
 
 func build() -> \(raw: type)? {
-	\(raw: builderContent)
+\(raw: builderContent)
 }
 }
 """

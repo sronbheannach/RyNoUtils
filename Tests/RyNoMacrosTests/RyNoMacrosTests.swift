@@ -45,15 +45,6 @@ fileprivate struct BuilderTestArray {
 	let var1: [String]
 }
 
-/*@WithCreationView
-fileprivate class CreationViewTestClass {
-	@CreationViewField let var1: String
-	
-	init() {
-		var1 = ""
-	}
-}*/
-
 struct MacroTests {
 	@Suite(.tags(.builderMacro))
 	struct BuilderMacro {
@@ -154,30 +145,3 @@ fileprivate extension Tag {
 	@Tag static var placeholderMacro: Self
 	@Tag static var builderMacro: Self
 }
-
-/*
- Test expansion?
- 
- import SwiftSyntax
- import SwiftSyntaxMacroExpansion
- 
- @Test func testTag() async throws {
-	 let source: SourceFileSyntax = "#testTags(\"a\", \"b\")"
-	 
-	 let file = BasicMacroExpansionContext.KnownSourceFile(
-		 moduleName: "TestTagsImpl",
-		 fullFilePath: "TestTagsImpl.swift"
-	 )
-
-	 let context = BasicMacroExpansionContext(sourceFiles: [source: file])
-
-	 let transformedSF = source.expand(
-		 macros:["testTags": TestTagsMacro.self],
-		 in: context
-	 )
-	 
-	 let parsed = transformedSF.description
-	 
-	 let c = "\(transformedSF)aaaaa"
- }
- */

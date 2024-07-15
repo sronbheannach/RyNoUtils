@@ -40,15 +40,7 @@ let package = Package(
 				.product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
 			]
 		),
-		.macro(
-			name: "CreationViewMacroImpl",
-			dependencies: [
-				"RyNoMacroUtils",
-				.product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-				.product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
-			]
-		),
-		.target(name: "RyNoMacros", dependencies: ["BuilderMacroImpl","PlaceholderImpl","CreationViewMacroImpl"]),
+		.target(name: "RyNoMacros", dependencies: ["BuilderMacroImpl","PlaceholderImpl"]),
         .testTarget(
             name: "RyNoUtilsTests",
             dependencies: ["RyNoUtils"]),
@@ -58,6 +50,16 @@ let package = Package(
 				"RyNoMacroUtils",
 				"RyNoMacros",
 				.product(name: "SwiftSyntaxMacrosTestSupport", package: "swift-syntax"),
-			]),
+			]
+		),
+		/*.testTarget(
+			name: "MacroExpansionTests",
+			dependencies: [
+				"RyNoMacroUtils",
+				"RyNoMacros",
+				.product(name: "SwiftSyntaxMacrosTestSupport", package: "swift-syntax"),
+			],
+			path: "./Tests/RyNoMacroTests/MacroExpansionTests"
+		)*/
     ]
 )
