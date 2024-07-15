@@ -45,6 +45,12 @@ fileprivate struct BuilderTestArray {
 	let var1: [String]
 }
 
+@Builder
+fileprivate class BuilderTestDictionary {
+	let var1: [String: String]
+	let var2: [String: Int]
+}
+
 struct MacroTests {
 	@Suite(.tags(.builderMacro))
 	struct BuilderMacro {
@@ -121,6 +127,24 @@ struct MacroTests {
 			#expect(builtObj.var1.count == 2)
 			#expect(builtObj.var1[0] == "asd")
 			#expect(builtObj.var1[1] == "fgh")
+		}
+		
+		@Test("Build with dictionary")
+		func buildertestDictionary() async throws {
+			let tb = BuilderTestDictionary.Builder()
+			
+			tb.var1 = ["a": "asd","f": "fgh"]
+			tb.var2 = ["a": 1, "b": 2]
+			
+			let builtObj = tb.build()!
+			
+			#expect(builtObj.var1.count == 2)
+			#expect(builtObj.var1["a"] == "asd")
+			#expect(builtObj.var1["f"] == "fgh")
+			
+			#expect(builtObj.var2.count == 2)
+			#expect(builtObj.var2["a"] == 1)
+			#expect(builtObj.var2["b"] == 2)
 		}
 	}
 	
