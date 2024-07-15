@@ -40,14 +40,19 @@ fileprivate struct BuilderStruct {
 	let var2: Int
 }
 
-@WithCreationView
+@Builder
+fileprivate struct BuilderTestArray {
+	let var1: [String]
+}
+
+/*@WithCreationView
 fileprivate class CreationViewTestClass {
 	@CreationViewField let var1: String
 	
 	init() {
 		var1 = ""
 	}
-}
+}*/
 
 struct MacroTests {
 	@Suite(.tags(.builderMacro))
@@ -112,6 +117,19 @@ struct MacroTests {
 			
 			#expect(builtObj.var1 == "a test string")
 			#expect(builtObj.var2 == 5)
+		}
+		
+		@Test("Build with array")
+		func buildertestArray() async throws {
+			let tb = BuilderTestArray.Builder()
+			
+			tb.var1 = ["asd","fgh"]
+			
+			let builtObj = tb.build()!
+			
+			#expect(builtObj.var1.count == 2)
+			#expect(builtObj.var1[0] == "asd")
+			#expect(builtObj.var1[1] == "fgh")
 		}
 	}
 	
