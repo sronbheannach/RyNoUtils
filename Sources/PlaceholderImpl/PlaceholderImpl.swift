@@ -17,13 +17,8 @@ public struct PlaceholderMacro: ExpressionMacro {
 		let placeholderValue = node.argumentList[startIndex].expression
 		let placeholderKey = node.argumentList[node.argumentList.index(after: startIndex)].expression
 		
-#if DEBUG
 		context.diagnose(Diagnostic(node: node.poundToken,
-									message: PlaceholderDiagnosticMessage(message: "Replace placeholder with value for \(placeholderKey)", diagnosticID: MessageID(domain: "placeholderMacro", id: "placeholderReplacement"), severity: .warning)))
-#else
-		context.diagnose(Diagnostic(node: node.poundToken,
-									message: PlaceholderDiagnosticMessage(message: "Replace placeholder with value for \(placeholderKey)", diagnosticID: MessageID(domain: "placeholderMacro", id: "placeholderReplacement"), severity: .error)))
-#endif
+									message: PlaceholderMacroDiagnostic.placeholderMsg(key: "\(placeholderKey)")))
 
 		return "\(placeholderValue)"
 	}
@@ -34,6 +29,32 @@ struct PlaceholderPlugin: CompilerPlugin {
 	let providingMacros: [Macro.Type] = [
 		PlaceholderMacro.self,
 	]
+}
+
+enum PlaceholderMacroDiagnostic: DiagnosticMessage {
+	case placeholderMsg(key: String)
+
+	var severity: DiagnosticSeverity {
+#if DEBUG
+		return .warning
+#else
+		return .error
+#endif
+	}
+
+	var message: String {
+		switch self {
+			case .placeholderMsg(let key):
+				return "Replace placeholder with value for \(key)"
+		}
+	}
+
+	var diagnosticID: MessageID {
+		switch self {
+			case .placeholderMsg:
+				MessageID(domain: "RyNoMacros", id: "placeholder")
+		}
+	}
 }
 
 struct PlaceholderDiagnosticMessage: DiagnosticMessage {

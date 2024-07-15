@@ -18,7 +18,7 @@ fileprivate struct BuilderTesterStruct {
 	var stVar3: UUID
 }
 
-@builder
+@Builder
 fileprivate class BuilderTester {
 	let var1: String
 	let var2: Int
@@ -26,7 +26,7 @@ fileprivate class BuilderTester {
 	let var4: BuilderTesterStruct
 }
 
-@builder
+@Builder
 fileprivate class BuilderTesterNils {
 	let var1: String
 	let var2: Int
@@ -34,10 +34,19 @@ fileprivate class BuilderTesterNils {
 	var var4: Int?
 }
 
-@builder
+@Builder
 fileprivate struct BuilderStruct {
 	let var1: String
 	let var2: Int
+}
+
+@WithCreationView
+fileprivate class CreationViewTestClass {
+	@CreationViewField let var1: String
+	
+	init() {
+		var1 = ""
+	}
 }
 
 struct MacroTests {
@@ -110,11 +119,11 @@ struct MacroTests {
 	struct PlaceholderMacro {
 		@Test("Placeholder passes value through")
 		func testPlaceholderMacro() async throws {
-			let value = #placeholder("a value", forValueOf: "test")
+			let value = #Placeholder("a value", forValueOf: "test")
 			
 			#expect(value == "a value")
 			
-			let aStruct = #placeholder(BuilderTesterStruct(stVar1: "a string", stVar2: 7, stVar3: UUID()), forValueOf: "test")
+			let aStruct = #Placeholder(BuilderTesterStruct(stVar1: "a string", stVar2: 7, stVar3: UUID()), forValueOf: "test")
 			
 			#expect(aStruct.stVar1 == "a string")
 		}

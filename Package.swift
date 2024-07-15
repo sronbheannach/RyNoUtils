@@ -24,9 +24,11 @@ let package = Package(
 		// Targets are the basic building blocks of a package, defining a module or a test suite.
 		// Targets can depend on other targets in this package and products from dependencies.
 		.target(name: "RyNoUtils"),
+		.target(name: "RyNoMacroUtils"),
 		.macro(
 			name: "BuilderMacroImpl",
 			dependencies: [
+				"RyNoMacroUtils",
 				.product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
 				.product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
 			]
@@ -38,12 +40,24 @@ let package = Package(
 				.product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
 			]
 		),
-		.target(name: "RyNoMacros", dependencies: ["BuilderMacroImpl","PlaceholderImpl"]),
+		.macro(
+			name: "CreationViewMacroImpl",
+			dependencies: [
+				"RyNoMacroUtils",
+				.product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+				.product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+			]
+		),
+		.target(name: "RyNoMacros", dependencies: ["BuilderMacroImpl","PlaceholderImpl","CreationViewMacroImpl"]),
         .testTarget(
             name: "RyNoUtilsTests",
             dependencies: ["RyNoUtils"]),
 		.testTarget(
 			name: "RyNoMacrosTests",
-			dependencies: ["RyNoMacros"]),
+			dependencies: [
+				"RyNoMacroUtils",
+				"RyNoMacros",
+				.product(name: "SwiftSyntaxMacrosTestSupport", package: "swift-syntax"),
+			]),
     ]
 )
