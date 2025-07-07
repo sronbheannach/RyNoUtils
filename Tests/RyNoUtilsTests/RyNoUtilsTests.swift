@@ -245,9 +245,10 @@ fileprivate extension Tag {
 	@Tag static var clamping: Self
 	@Tag static var dictionaryInit: Self
 	@Tag static var randomStringGen: Self
+	//@Tag static var weightedRandomCollection: Self
 }
 
-class CustomComparable: Comparable {
+struct CustomComparable: Comparable {
 	let value: String
 	
 	init(_ value: String) {

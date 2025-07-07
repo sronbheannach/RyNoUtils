@@ -120,7 +120,7 @@ enum BuilderMacroDiagnostic: DiagnosticMessage {
 
 	var diagnosticID: MessageID {
 		switch self {
-			case .missingTypeAnnotation(forVar: let forVar):
+			case .missingTypeAnnotation:
 				return MessageID(domain: "RyNoMacros", id: "missing_type_annotation")
 			case .invalidDeclarationType:
 				return MessageID(domain: "RyNoMacros", id: "invalid_declaration_type")
