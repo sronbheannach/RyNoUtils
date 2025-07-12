@@ -6,7 +6,7 @@ import CompilerPluginSupport
 
 let package = Package(
     name: "RyNoUtils",
-	platforms: [.macOS(.v10_15), .iOS(.v13), .tvOS(.v13), .watchOS(.v6), .macCatalyst(.v13)],
+	platforms: [.macOS(.v13), .iOS(.v13), .tvOS(.v13), .watchOS(.v6), .macCatalyst(.v13)],
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
@@ -40,7 +40,14 @@ let package = Package(
 				.product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
 			]
 		),
-		.target(name: "RyNoMacros", dependencies: ["BuilderMacroImpl","PlaceholderImpl"]),
+		.macro(
+			name: "HexColorLiteralImpl",
+			dependencies: [
+				.product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+				.product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
+			]
+		),
+		.target(name: "RyNoMacros", dependencies: ["BuilderMacroImpl","PlaceholderImpl","HexColorLiteralImpl"]),
         .testTarget(
             name: "RyNoUtilsTests",
             dependencies: ["RyNoUtils"]),

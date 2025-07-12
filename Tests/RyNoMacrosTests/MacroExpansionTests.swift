@@ -10,11 +10,11 @@ import RyNoMacros
 import BuilderMacroImpl
 import PlaceholderImpl
 
-let builderMacro: [String: Macro.Type] = [
+nonisolated(unsafe) let builderMacro: [String: Macro.Type] = [
 	"Builder": BuilderMacroImpl.self,
 ]
 
-let placeholderMacro: [String: Macro.Type] = [
+nonisolated(unsafe) let placeholderMacro: [String: Macro.Type] = [
 	"Placeholder": PlaceholderMacro.self,
 ]
 #endif

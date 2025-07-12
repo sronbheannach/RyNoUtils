@@ -1,5 +1,6 @@
 import Testing
 import Foundation
+import SwiftUI
 @testable import RyNoMacros
 
 fileprivate class BuilderTesterNested {
@@ -162,10 +163,19 @@ struct MacroTests {
 		}
 	}
 	
-	
+	@Suite(.tags(.hexColorLiteral))
+	struct HexColorLiteralTests {
+		@Test("Hex color literal")
+		func testHexColorLiteral() async throws {
+			let value = #HexColorLiteral(from: "#AE4492")
+			
+			#expect(value.description == "#AE4492FF")
+		}
+	}
 }
 
 fileprivate extension Tag {
 	@Tag static var placeholderMacro: Self
 	@Tag static var builderMacro: Self
+	@Tag static var hexColorLiteral: Self
 }
