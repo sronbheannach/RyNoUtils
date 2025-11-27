@@ -38,7 +38,7 @@ public struct BuilderMacroImpl: MemberMacro {
 			
 			for binding in variableDecl.bindings {
 				guard let binding = binding.as(PatternBindingSyntax.self),
-					  let propertyName = binding.getVariableName() else {
+					  let propertyName = binding.getVariableName()?.trimmingCharacters(in: .whitespacesAndNewlines) else {
 					//TODO: add diagnostic message here
 					continue
 				}
@@ -47,7 +47,7 @@ public struct BuilderMacroImpl: MemberMacro {
 					continue
 				}
 				
-				guard let propertyType = binding.getVariableType(),
+				guard let propertyType = binding.getVariableType()?.trimmingCharacters(in: .whitespacesAndNewlines),
 					  let isOptional = binding.isOptional() else {
 					//TODO: add diagnostic message here
 					continue

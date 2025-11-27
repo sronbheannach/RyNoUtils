@@ -1,0 +1,31 @@
+{
+  "configurations" : [
+    {
+      "id" : "69A53596-05FB-4932-B2F1-9F425620086F",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "RyNoMacrosTests",
+        "name" : "RyNoMacrosTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "RyNoUtilsTests",
+        "name" : "RyNoUtilsTests"
+      }
+    }
+  ],
+  "version" : 1
+}

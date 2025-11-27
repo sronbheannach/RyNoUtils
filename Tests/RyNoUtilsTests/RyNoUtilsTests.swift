@@ -1,5 +1,6 @@
 import Testing
 import Foundation
+import SwiftUI
 @testable import RyNoUtils
 
 struct UtilsTests {
@@ -237,6 +238,58 @@ struct UtilsTests {
 			}
 		}
 	}
+	
+	@Suite(.tags(.colorLuminance))
+	struct ColorLuminance {
+		@Test("Black has 0 for its luminance value")
+		func blackHasNoLuminance() throws {
+			let v = EnvironmentValues()
+			let black = Color(NSColor(red: 0, green: 0, blue: 0, alpha: 1))
+			#expect(0 == black.getLuminance(in: v))
+		}
+		
+		@Test("Black has 0 for its perceived lightness value")
+		func blackHasNoPercievedLightness() throws {
+			let v = EnvironmentValues()
+			let black = Color(NSColor(red: 0, green: 0, blue: 0, alpha: 1))
+			#expect(0 == black.getPerceivedLightness(in: v))
+		}
+		
+		@Test("White has 1 for its luminance value")
+		func whiteHasFullLuminance() throws {
+			let v = EnvironmentValues()
+			let white = Color(NSColor(red: 1, green: 1, blue: 1, alpha: 1))
+			#expect(1 == white.getLuminance(in: v))
+		}
+		
+		@Test("White has 1 for its perceived lightness value")
+		func whiteHasFullPercievedLightness() throws {
+			let v = EnvironmentValues()
+			let white = Color(NSColor(red: 1, green: 1, blue: 1, alpha: 1))
+			#expect(100 == white.getPerceivedLightness(in: v))
+		}
+		
+		@Test("Full red luminance")
+		func fullRed() throws {
+			let v = EnvironmentValues()
+			let red = Color(NSColor(red: 1, green: 0, blue: 0, alpha: 1))
+			#expect(0.2126 == red.getLuminance(in: v))
+		}
+		
+		@Test("Full green luminance")
+		func fullGreen() throws {
+			let v = EnvironmentValues()
+			let green = Color(NSColor(red: 0, green: 1, blue: 0, alpha: 1))
+			#expect(0.7152 == green.getLuminance(in: v))
+		}
+		
+		@Test("Full blue luminance")
+		func fullBlue() throws {
+			let v = EnvironmentValues()
+			let blue = Color(NSColor(red: 0, green: 0, blue: 1, alpha: 1))
+			#expect(0.0722 == blue.getLuminance(in: v))
+		}
+	}
 }
 
 fileprivate extension Tag {
@@ -245,6 +298,7 @@ fileprivate extension Tag {
 	@Tag static var clamping: Self
 	@Tag static var dictionaryInit: Self
 	@Tag static var randomStringGen: Self
+	@Tag static var colorLuminance: Self
 	//@Tag static var weightedRandomCollection: Self
 }
 
