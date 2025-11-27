@@ -35,4 +35,8 @@ public extension Color {
 			return pow((component + 0.055) / 1.055, 2.4)
 		}
 	}
+	
+	func getIdealTextColor(in env: EnvironmentValues) -> Color {
+		return getPerceivedLightness(in: env) < 50 ? .white : .black
+	}
 }
