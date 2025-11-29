@@ -1,3 +1,4 @@
+import Foundation
 import SwiftCompilerPlugin
 import SwiftSyntax
 import SwiftSyntaxBuilder
@@ -9,15 +10,15 @@ public struct PlaceholderMacro: ExpressionMacro {
 		of node: some FreestandingMacroExpansionSyntax,
 		in context: some MacroExpansionContext
 	) -> ExprSyntax {
-		guard node.argumentList.count == 2 else {
+		guard node.arguments.count == 2 else {
 			fatalError("compiler bug: the macro does not have the correct number of arguments")
 		}
 		
-		let startIndex = node.argumentList.startIndex
-		let placeholderValue = node.argumentList[startIndex].expression
-		let placeholderKey = node.argumentList[node.argumentList.index(after: startIndex)].expression
+		let startIndex = node.arguments.startIndex
+		let placeholderValue = node.arguments[startIndex].expression
+		let placeholderKey = node.arguments[node.arguments.index(after: startIndex)].expression
 		
-		context.diagnose(Diagnostic(node: node.poundToken,
+		context.diagnose(Diagnostic(node: node.pound,
 									message: PlaceholderMacroDiagnostic.placeholderMsg(key: "\(placeholderKey)")))
 
 		return "\(placeholderValue)"

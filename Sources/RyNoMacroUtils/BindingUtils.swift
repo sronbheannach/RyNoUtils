@@ -6,7 +6,7 @@ public extension PatternBindingSyntax {
 	}
 	
 	func getVariableType() -> String? {
-		guard let typeAnnotation = self.typeAnnotation?.as(TypeAnnotationSyntax.self) else {
+		guard let typeAnnotation = self.typeAnnotation else {
 			return nil
 		}
 		
@@ -19,6 +19,6 @@ public extension PatternBindingSyntax {
 	}
 	
 	func isOptional() -> Bool? {
-		return self.typeAnnotation?.as(TypeAnnotationSyntax.self)?.type.as(OptionalTypeSyntax.self) != nil
+		return self.typeAnnotation?.type.as(OptionalTypeSyntax.self) != nil
 	}
 }

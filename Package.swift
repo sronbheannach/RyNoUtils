@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.2
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
@@ -17,8 +17,7 @@ let package = Package(
 			]),
     ],
 	dependencies: [
-		// Depend on the Swift 5.9 release of SwiftSyntax
-		.package(url: "https://github.com/apple/swift-syntax.git", from: "509.0.0"),
+		.package(url: "https://github.com/apple/swift-syntax.git", from: "602.0.0"),
 	],
     targets: [
 		// Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -29,22 +28,22 @@ let package = Package(
 			name: "BuilderMacroImpl",
 			dependencies: [
 				"RyNoMacroUtils",
+				.product(name: "SwiftSyntax", package: "swift-syntax"),
 				.product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-				.product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
 			]
 		),
 		.macro(
 			name: "PlaceholderImpl",
 			dependencies: [
+				.product(name: "SwiftSyntax", package: "swift-syntax"),
 				.product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-				.product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
 			]
 		),
 		.macro(
 			name: "HexColorLiteralImpl",
 			dependencies: [
+				.product(name: "SwiftSyntax", package: "swift-syntax"),
 				.product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
-				.product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
 			]
 		),
 		.target(name: "RyNoMacros", dependencies: ["BuilderMacroImpl","PlaceholderImpl","HexColorLiteralImpl"]),
@@ -59,14 +58,14 @@ let package = Package(
 				.product(name: "SwiftSyntaxMacrosTestSupport", package: "swift-syntax"),
 			]
 		),
-		/*.testTarget(
+		.testTarget(
 			name: "MacroExpansionTests",
 			dependencies: [
 				"RyNoMacroUtils",
 				"RyNoMacros",
+				.product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
 				.product(name: "SwiftSyntaxMacrosTestSupport", package: "swift-syntax"),
-			],
-			path: "./Tests/RyNoMacroTests/MacroExpansionTests"
-		)*/
+			]
+		)
     ]
 )

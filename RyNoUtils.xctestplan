@@ -15,6 +15,13 @@
     {
       "target" : {
         "containerPath" : "container:",
+        "identifier" : "MacroExpansionTests",
+        "name" : "MacroExpansionTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:",
         "identifier" : "RyNoMacrosTests",
         "name" : "RyNoMacrosTests"
       }

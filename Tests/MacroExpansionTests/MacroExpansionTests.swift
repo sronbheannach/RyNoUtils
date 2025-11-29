@@ -10,11 +10,11 @@ import RyNoMacros
 import BuilderMacroImpl
 import PlaceholderImpl
 
-nonisolated(unsafe) let builderMacro: [String: Macro.Type] = [
+let builderMacro: [String: Macro.Type] = [
 	"Builder": BuilderMacroImpl.self,
 ]
 
-nonisolated(unsafe) let placeholderMacro: [String: Macro.Type] = [
+let placeholderMacro: [String: Macro.Type] = [
 	"Placeholder": PlaceholderMacro.self,
 ]
 #endif
@@ -39,12 +39,12 @@ final class MacroExpansionTests: XCTestCase {
 				let var3: String = "asdf"
 				let var4: [String], var5: [String]?
 
-			    init(var1: String, var2: Int, var3: String, var4: [String], var5: [String]?) {
-			        self.var1 = var1
-			        self.var2 = var2
-			        self.var3 = var3
-			        self.var4 = var4
-			        self.var5 = var5
+			    private init(builder: Builder) {
+			        self.var1 = builder.var1!
+			        self.var2 = builder.var2!
+			        self.var3 = builder.var3!
+			        self.var4 = builder.var4!
+			        self.var5 = builder.var5
 			    }
 
 			    class Builder {

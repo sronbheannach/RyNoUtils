@@ -1,3 +1,4 @@
+#if canImport(SwiftUI)
 import SwiftUI
 
 public extension Color {
@@ -40,3 +41,4 @@ public extension Color {
 		return getPerceivedLightness(in: env) < 50 ? .white : .black
 	}
 }
+#endif

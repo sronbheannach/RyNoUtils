@@ -1,3 +1,4 @@
+import Foundation
 import SwiftCompilerPlugin
 import SwiftSyntax
 import SwiftSyntaxBuilder
@@ -8,6 +9,7 @@ import RyNoMacroUtils
 public struct BuilderMacroImpl: MemberMacro {
 	public static func expansion(of node: AttributeSyntax,
 								 providingMembersOf declaration: some DeclGroupSyntax,
+								 conformingTo protocols: [TypeSyntax],
 								 in context: some MacroExpansionContext) throws -> [DeclSyntax] {
 		let members: MemberBlockItemListSyntax
 		let type: String
@@ -25,7 +27,6 @@ public struct BuilderMacroImpl: MemberMacro {
 			return []
 		}
 		
-		var initArgList: [String] = []
 		var initAssignmentList: [String] = []
 		var builderMemberList: [String] = []
 		var builderArgList: [String] = []
@@ -37,8 +38,7 @@ public struct BuilderMacroImpl: MemberMacro {
 			}
 			
 			for binding in variableDecl.bindings {
-				guard let binding = binding.as(PatternBindingSyntax.self),
-					  let propertyName = binding.getVariableName()?.trimmingCharacters(in: .whitespacesAndNewlines) else {
+				guard let propertyName = (binding as PatternBindingSyntax).getVariableName()?.trimmingCharacters(in: .whitespacesAndNewlines) else {
 					//TODO: add diagnostic message here
 					continue
 				}
@@ -53,8 +53,7 @@ public struct BuilderMacroImpl: MemberMacro {
 					continue
 				}
 				
-				initArgList.append("\(propertyName): \(propertyType)\(isOptional ? "?" : "")")
-				initAssignmentList.append("self.\(propertyName) = \(propertyName)")
+				initAssignmentList.append("self.\(propertyName) = builder.\(propertyName)\(isOptional ? "" : "!")")
 				
 				builderMemberList.append("var \(propertyName): \(propertyType)?")
 				builderArgList.append("\(propertyName): \(propertyName)")
@@ -73,11 +72,9 @@ public struct BuilderMacroImpl: MemberMacro {
 		
 		builderContent = "\(builderContent)return \(type)(\(builderArgList.joined(separator: ", ")))"
 		
-		//TODO: only generate this init if necessary
-		//TODO: OR make it private and give it argument names that will prevent it from overriding other initializers
 		//TODO: also, maybe give the class some mechanism for running any post-initialization steps? (maybe as an optional argument in the annotation?
 		let generatedInit: DeclSyntax = """
-init(\(raw: initArgList.joined(separator: ", "))) {
+private init(builder: Builder) {
 \(raw: initAssignmentList.joined(separator: "\n"))
 }
 """

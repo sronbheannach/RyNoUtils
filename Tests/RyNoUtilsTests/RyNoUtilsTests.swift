@@ -1,6 +1,5 @@
 import Testing
 import Foundation
-import SwiftUI
 @testable import RyNoUtils
 
 struct UtilsTests {
@@ -238,7 +237,12 @@ struct UtilsTests {
 			}
 		}
 	}
-	
+}
+
+#if canImport(SwiftUI)
+import SwiftUI
+
+struct SwiftUITests {
 	@Suite(.tags(.colorLuminance))
 	struct ColorLuminance {
 		@Test("Black has 0 for its luminance value")
@@ -291,6 +295,7 @@ struct UtilsTests {
 		}
 	}
 }
+#endif
 
 fileprivate extension Tag {
 	@Tag static var splitFilter: Self
@@ -299,7 +304,6 @@ fileprivate extension Tag {
 	@Tag static var dictionaryInit: Self
 	@Tag static var randomStringGen: Self
 	@Tag static var colorLuminance: Self
-	//@Tag static var weightedRandomCollection: Self
 }
 
 struct CustomComparable: Comparable {

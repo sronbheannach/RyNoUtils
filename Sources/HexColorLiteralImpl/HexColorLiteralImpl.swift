@@ -10,10 +10,10 @@ public struct HexColorLiteralMacro: ExpressionMacro {
 		in context: some MacroExpansionContext
 	) -> ExprSyntax {
 		
-		guard let argumentValue = node.argumentList[node.argumentList.startIndex].expression.as(StringLiteralExprSyntax.self),
+		guard let argumentValue = node.arguments[node.arguments.startIndex].expression.as(StringLiteralExprSyntax.self),
 			  let hexCode = argumentValue.representedLiteralValue,
 			  hexCode.wholeMatch(of: /#?[a-fA-F0-9]{6}/) != nil else {
-			context.diagnose(Diagnostic(node: node.poundToken, message: HexColorLiteralMacroDiagnostic.invalidHexColorCode))
+			context.diagnose(Diagnostic(node: node.pound, message: HexColorLiteralMacroDiagnostic.invalidHexColorCode))
 			return "nil"
 		}
 		
