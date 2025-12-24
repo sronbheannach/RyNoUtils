@@ -30,6 +30,7 @@ let package = Package(
 				"RyNoMacroUtils",
 				.product(name: "SwiftSyntax", package: "swift-syntax"),
 				.product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+				.product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
 			]
 		),
 		.macro(
@@ -37,6 +38,7 @@ let package = Package(
 			dependencies: [
 				.product(name: "SwiftSyntax", package: "swift-syntax"),
 				.product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+				.product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
 			]
 		),
 		.macro(
@@ -44,6 +46,7 @@ let package = Package(
 			dependencies: [
 				.product(name: "SwiftSyntax", package: "swift-syntax"),
 				.product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+				.product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
 			]
 		),
 		.target(name: "RyNoMacros", dependencies: ["BuilderMacroImpl","PlaceholderImpl","HexColorLiteralImpl"]),
