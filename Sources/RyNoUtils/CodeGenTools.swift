@@ -14,6 +14,11 @@ public class CodeBuilder {
 		generatedLines.append("")
 	}
 	
+	public func appendCloseBracket() {
+		decreaseIndent()
+		generatedLines.append("\(currentIndent)}")
+	}
+	
 	public func build() -> String {
 		return generatedLines.joined(separator: "\n")
 	}
