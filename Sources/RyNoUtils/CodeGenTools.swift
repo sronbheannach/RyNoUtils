@@ -1,25 +1,28 @@
 public class CodeBuilder {
 	private var currentIndent: IndentLevel = IndentLevel(0)
 	
+	public init() {
+	}
+	
 	var generatedLines: [String] = []
 	
-	func append(line: String) {
+	public func append(line: String) {
 		generatedLines.append("\(currentIndent)\(line)")
 	}
 	
-	func appendEmptyLine() {
+	public func appendEmptyLine() {
 		generatedLines.append("")
 	}
 	
-	func build() -> String {
+	public func build() -> String {
 		return generatedLines.joined(separator: "\n")
 	}
 	
-	func increaseIndent() {
+	public func increaseIndent() {
 		currentIndent = currentIndent.increment()
 	}
 	
-	func decreaseIndent() {
+	public func decreaseIndent() {
 		currentIndent = currentIndent.decrement()
 	}
 }
