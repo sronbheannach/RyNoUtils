@@ -1,6 +1,6 @@
 import Foundation
 
-public extension Array {
+public extension Sequence {
 	func splitFilter(_ isInFirstArray: (Element) -> Bool) -> ([Element], [Element]) {
 		var first: [Element] = [], second: [Element] = []
 		
