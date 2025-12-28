@@ -129,6 +129,50 @@ struct UtilsTests {
 		}
 	}
 	
+	@Suite("Range Intersection", .tags(.rangeIntersection))
+	struct RangeIntersection {
+		@Test("Overlap, left less than right")
+		func testIntRangeIntersection_lltr() async throws {
+			let r1 = 1...5
+			let r2 = 3...7
+			
+			#expect((3...5) == r1.intersection(r2))
+		}
+		
+		
+		@Test("Overlap, left greater than right")
+		func testIntRangeIntersection_lgtr() async throws {
+			let r1 = 6...400
+			let r2 = 3...7
+			
+			#expect((6...7) == r1.intersection(r2))
+		}
+		
+		@Test("Overlap, left inside right")
+		func testIntRangeIntersection_lir() async throws {
+			let r1 = 3...7
+			let r2 = 1...10
+			
+			#expect((3...7) == r1.intersection(r2))
+		}
+		
+		@Test("Overlap, right inside left")
+		func testIntRangeIntersection_ril() async throws {
+			let r1 = 1...100
+			let r2 = 30...40
+			
+			#expect((30...40) == r1.intersection(r2))
+		}
+		
+		@Test("No overlap")
+		func testIntRangeIntersection_no() async throws {
+			let r1 = 1...10
+			let r2 = 20...30
+			
+			#expect(nil == r1.intersection(r2))
+		}
+	}
+	
 	@Suite(.tags(.dictionaryInit))
 	struct DictionaryInit {
 		@Test("Dictionary initializers")
@@ -301,6 +345,7 @@ fileprivate extension Tag {
 	@Tag static var splitFilter: Self
 	@Tag static var comparison: Self
 	@Tag static var clamping: Self
+	@Tag static var rangeIntersection: Self
 	@Tag static var dictionaryInit: Self
 	@Tag static var randomStringGen: Self
 	@Tag static var colorLuminance: Self

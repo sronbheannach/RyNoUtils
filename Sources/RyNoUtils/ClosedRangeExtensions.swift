@@ -1,7 +1,7 @@
 import Foundation
 
-public extension ClosedRange where Bound == Int {
-	func clamping(value: Int) -> Int {
+public extension ClosedRange where Bound: Comparable {
+	func clamping(value: Bound) -> Bound {
 		if self.lowerBound > value {
 			return self.lowerBound
 		}
@@ -13,28 +13,12 @@ public extension ClosedRange where Bound == Int {
 	}
 }
 
-public extension ClosedRange where Bound == Float {
-	func clamping(value: Float) -> Float {
-		if Float(self.lowerBound) > value {
-			return Float(self.lowerBound)
-		}
-		else if Float(self.upperBound) < value {
-			return Float(self.upperBound)
+public extension ClosedRange where Bound: Comparable {
+	func intersection(_ other: ClosedRange<Bound>) -> ClosedRange<Bound>? {
+		guard self.contains(other.lowerBound) || self.contains(other.upperBound) || other.contains(self.lowerBound) else {
+			return nil
 		}
 		
-		return value
-	}
-}
-
-public extension ClosedRange where Bound == Double {
-	func clamping(value: Double) -> Double {
-		if Double(self.lowerBound) > value {
-			return Double(self.lowerBound)
-		}
-		else if Double(self.upperBound) < value {
-			return Double(self.upperBound)
-		}
-		
-		return value
+		return (Swift.max(self.lowerBound, other.lowerBound))...(Swift.min(self.upperBound, other.upperBound))
 	}
 }
