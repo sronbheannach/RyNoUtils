@@ -165,8 +165,30 @@ struct MacroTests {
 	}
 }
 
+#if canImport(SwiftUI)
+import SwiftUI
+
+struct HexColorTests {
+	@Suite(.tags(.hexColor))
+	struct HexColorMacro {
+		@Test("Color matches hex equivalent")
+		func testHexColorMacro() async throws {
+			let hexColor1 = #HexColor("#FF0000")
+			let directColor1 = Color(red: 0xFF / 255, green: 0x00 / 255, blue: 0x00 / 255)
+			
+			#expect(hexColor1 == directColor1)
+			
+			let hexColor2 = #HexColor("#52F099")
+			let directColor2 = Color(red: 0x52 / 255, green: 0xF0 / 255, blue: 0x99 / 255)
+			
+			#expect(hexColor2 == directColor2)
+		}
+	}
+}
+#endif
+
 fileprivate extension Tag {
 	@Tag static var placeholderMacro: Self
 	@Tag static var builderMacro: Self
-	@Tag static var hexColorLiteral: Self
+	@Tag static var hexColor: Self
 }

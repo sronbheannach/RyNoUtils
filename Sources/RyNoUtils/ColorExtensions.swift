@@ -1,6 +1,7 @@
 #if canImport(SwiftUI)
 import SwiftUI
 
+//THANK YOU https://stackoverflow.com/a/56678483
 public extension Color {
 	func getLuminance(in env: EnvironmentValues) -> Double {
 		let resolved = self.resolve(in: env)

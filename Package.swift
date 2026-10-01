@@ -42,14 +42,14 @@ let package = Package(
 			]
 		),
 		.macro(
-			name: "HexColorLiteralImpl",
+			name: "HexColorImpl",
 			dependencies: [
 				.product(name: "SwiftSyntax", package: "swift-syntax"),
 				.product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
 				.product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
 			]
 		),
-		.target(name: "RyNoMacros", dependencies: ["BuilderMacroImpl","PlaceholderImpl","HexColorLiteralImpl"]),
+		.target(name: "RyNoMacros", dependencies: ["BuilderMacroImpl","PlaceholderImpl","HexColorImpl"]),
         .testTarget(
             name: "RyNoUtilsTests",
             dependencies: ["RyNoUtils"]),

@@ -286,6 +286,9 @@ struct UtilsTests {
 #if canImport(SwiftUI)
 import SwiftUI
 
+#if canImport(AppKit)
+import AppKit
+
 struct SwiftUITests {
 	@Suite(.tags(.colorLuminance))
 	struct ColorLuminance {
@@ -339,6 +342,7 @@ struct SwiftUITests {
 		}
 	}
 }
+#endif
 #endif
 
 fileprivate extension Tag {

@@ -10,5 +10,5 @@ public macro Placeholder<T>(_ value: T, forValueOf: String) -> (T) = #externalMa
 import SwiftUI
 
 @freestanding(expression)
-public macro HexColorLiteral(from: String) -> Color = #externalMacro(module: "HexColorLiteralImpl", type: "HexColorLiteralMacro")
+public macro HexColor(_ colorString: String) -> Color = #externalMacro(module: "HexColorImpl", type: "HexColorMacro")
 #endif

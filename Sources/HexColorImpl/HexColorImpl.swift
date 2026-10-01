@@ -4,7 +4,7 @@ import SwiftSyntaxBuilder
 import SwiftSyntaxMacros
 import SwiftDiagnostics
 
-public struct HexColorLiteralMacro: ExpressionMacro {
+public struct HexColorMacro: ExpressionMacro {
 	public static func expansion(
 		of node: some FreestandingMacroExpansionSyntax,
 		in context: some MacroExpansionContext
@@ -13,7 +13,7 @@ public struct HexColorLiteralMacro: ExpressionMacro {
 		guard let argumentValue = node.arguments[node.arguments.startIndex].expression.as(StringLiteralExprSyntax.self),
 			  let hexCode = argumentValue.representedLiteralValue,
 			  hexCode.wholeMatch(of: /#?[a-fA-F0-9]{6}/) != nil else {
-			context.diagnose(Diagnostic(node: node.pound, message: HexColorLiteralMacroDiagnostic.invalidHexColorCode))
+			context.diagnose(Diagnostic(node: node.pound, message: HexColorMacroDiagnostic.invalidHexColorCode))
 			return "nil"
 		}
 		
@@ -35,11 +35,11 @@ public struct HexColorLiteralMacro: ExpressionMacro {
 @main
 struct HexColorMacroPlugin: CompilerPlugin {
 	let providingMacros: [Macro.Type] = [
-		HexColorLiteralMacro.self,
+		HexColorMacro.self,
 	]
 }
 
-enum HexColorLiteralMacroDiagnostic: DiagnosticMessage {
+enum HexColorMacroDiagnostic: DiagnosticMessage {
 	case invalidHexColorCode
 
 	var severity: DiagnosticSeverity {
